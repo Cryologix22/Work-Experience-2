@@ -40,6 +40,14 @@ export default function CustomersPage() {
     }
   }
 
+  function handleSave(updatedCustomer) {
+  setRows(prevRows =>
+    prevRows.map(row =>
+      row.id === updatedCustomer.id ? updatedCustomer : row
+    )
+  )
+}
+
   useEffect(() => {
     load()
   }, [api])
@@ -117,7 +125,7 @@ export default function CustomersPage() {
         )}
       </div>
 
-      {editing && <PlanEditorDialog customer={editing} api={api} onClose={() => setEditing(null)} />}
+      {editing && <PlanEditorDialog customer={editing} api={api} onSave={handleSave} onClose={() => setEditing(null)} />}
     </div>
   )
 }
